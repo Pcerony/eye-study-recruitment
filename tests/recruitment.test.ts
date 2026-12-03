@@ -43,3 +43,36 @@ test("public availability does not expose contact data or grant admin access", a
   await expect(outsider.mutation(api.setOpen, { slotId, open: false })).rejects.toThrow("FORBIDDEN");
   expect((await admin.query(api.dashboard, {})).interests).toHaveLength(1);
 });
+
+test("creates schedule slots idempotently and skips past times", async () => {
+  const { t, admin } = await setup();
+  const futureDay = new Date(Date.now() + 2 * 86_400_000).toISOString().slice(0, 10);
+  const pastDay = new Date(Date.now() - 2 * 86_400_000).toISOString().slice(0, 10);
+
+  await expect(t.mutation(api.createScheduleSlots, {
+    startDay: futureDay,
+    endDay: futureDay,
+    capacity: 1,
+  })).rejects.toThrow("FORBIDDEN");
+
+  const first = await admin.mutation(api.createScheduleSlots, {
+    startDay: futureDay,
+    endDay: futureDay,
+    capacity: 1,
+  });
+  expect(first).toEqual({ created: 14, skipped: 0 });
+
+  const second = await admin.mutation(api.createScheduleSlots, {
+    startDay: futureDay,
+    endDay: futureDay,
+    capacity: 2,
+  });
+  expect(second).toEqual({ created: 0, skipped: 14 });
+
+  const past = await admin.mutation(api.createScheduleSlots, {
+    startDay: pastDay,
+    endDay: pastDay,
+    capacity: 1,
+  });
+  expect(past).toEqual({ created: 0, skipped: 14 });
+});

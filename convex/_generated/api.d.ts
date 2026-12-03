@@ -8,8 +8,12 @@
  * @module
  */
 
+import type * as auth from "../auth.js";
+import type * as eyeTracking from "../eyeTracking.js";
+import type * as http from "../http.js";
 import type * as recruitment from "../recruitment.js";
-import type * as testSetup from "../testSetup.js";
+import type * as surveys from "../surveys.js";
+import type * as users from "../users.js";
 
 import type {
   ApiFromModules,
@@ -18,8 +22,12 @@ import type {
 } from "convex/server";
 
 declare const fullApi: ApiFromModules<{
+  auth: typeof auth;
+  eyeTracking: typeof eyeTracking;
+  http: typeof http;
   recruitment: typeof recruitment;
-  testSetup: typeof testSetup;
+  surveys: typeof surveys;
+  users: typeof users;
 }>;
 
 /**
@@ -48,4 +56,7 @@ export declare const internal: FilterApi<
   FunctionReference<any, "internal">
 >;
 
-export declare const components: {};
+export declare const components: {
+  auth: import("@convex-dev/auth/_generated/component.js").ComponentApi<"auth">;
+  authGithub: import("@convex-dev/auth/components/github/_generated/component.js").ComponentApi<"authGithub">;
+};

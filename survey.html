@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実験後アンケート</title>
+<script type="module" src="/src/survey.js"></script>
+<main class="student-main">
+  <header class="student-header">
+    <a class="survey-back" id="back-link" href="/index.html" data-t="back"></a>
+    <select id="language" aria-label="Language">
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+
+  <form id="survey-form" class="booking-card">
+    <h1 class="section-title" data-t="title"></h1>
+    <p class="notice" data-t="intro"></p>
+
+    <label>
+      <span data-t="pidLabel"></span>
+      <input id="participant-id" type="text" maxlength="64" data-placeholder="pidPlaceholder" required>
+    </label>
+
+    <section class="survey-section">
+      <h2 data-t="part1Title"></h2>
+      <div id="part1-questions"></div>
+    </section>
+
+    <section class="survey-section">
+      <h2 data-t="part2Title"></h2>
+      <div id="part2-questions"></div>
+    </section>
+
+    <section class="survey-section">
+      <h2 data-t="part3Title"></h2>
+      <label>
+        <span data-t="q11"></span>
+        <textarea id="q11-feedback" rows="3" maxlength="1000" data-placeholder="q11Placeholder"></textarea>
+      </label>
+    </section>
+
+    <button type="submit" id="survey-submit" data-t="submit"></button>
+    <p id="survey-status" role="status"></p>
+  </form>
+</main>
+</html>

@@ -4,21 +4,71 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>参加者募集 管理</title>
 <script type="module" src="/src/researcher.js"></script>
-<main>
-  <h1>参加者募集 管理</h1>
-  <button id="login" hidden>ログイン</button>
-  <button id="logout" hidden>ログアウト</button>
+<main class="admin-main">
+  <header class="admin-header">
+    <h1>参加者募集 管理</h1>
+    <div>
+      <button id="login" hidden>GitHubでログイン</button>
+      <button id="logout" class="btn-secondary" hidden>ログアウト</button>
+    </div>
+  </header>
   <p id="status" role="status"></p>
   <section id="dashboard" hidden>
-    <h2>予約枠</h2>
-    <form id="slot-form">
-      <label>日時（日本時間）<input type="datetime-local" id="starts" required></label>
-      <label>定員<input type="number" id="capacity" min="1" max="20" value="1" required></label>
-      <button type="submit">予約枠を追加</button>
-    </form>
-    <ul id="slots"></ul>
-    <h2>予約</h2><ul id="bookings"></ul>
-    <h2>希望日時</h2><ul id="interests"></ul>
+    <nav class="admin-tabs" aria-label="管理メニュー">
+      <button type="button" id="nav-recruitment" aria-pressed="true">予約管理</button>
+      <button type="button" id="nav-surveys" aria-pressed="false">アンケート管理</button>
+    </nav>
+    <div id="tab-recruitment">
+      <div id="summary" class="admin-summary"></div>
+    <section class="admin-card">
+      <h2>定時枠の一括追加</h2>
+      <form id="batch-form">
+        <div class="schedule-fields three-cols">
+          <label>開始日<input type="date" id="batch-start" required></label>
+          <label>終了日<input type="date" id="batch-end" required></label>
+          <label>定員<input type="number" id="batch-capacity" min="1" max="20" value="1" required></label>
+        </div>
+        <button type="submit">一括追加（10:00–12:00 / 14:00–18:30）</button>
+      </form>
+      <details class="admin-details">
+        <summary>個別の予約枠を追加</summary>
+        <form id="slot-form">
+          <div class="schedule-fields">
+            <label>日付<select id="start-day" required></select></label>
+            <label>時（日本時間）<select id="start-hour" required></select></label>
+            <label>分<select id="start-minute" required></select></label>
+            <label>定員<input type="number" id="capacity" min="1" max="20" value="1" required></label>
+          </div>
+          <button type="submit" class="btn-secondary">予約枠を追加</button>
+        </form>
+      </details>
+    </section>
+    <section class="admin-card">
+      <h2>予約一覧</h2>
+      <ul id="bookings" class="admin-list"></ul>
+    </section>
+    <section class="admin-card">
+      <h2>予約枠一覧</h2>
+      <div id="slots" class="slot-groups"></div>
+    </section>
+      <section id="interests-section" class="admin-card" hidden>
+        <h2>希望日時（旧受付）</h2>
+        <ul id="interests" class="admin-list"></ul>
+      </section>
+    </div>
+    <div id="tab-surveys" hidden>
+      <section class="admin-card">
+        <div class="survey-admin-head">
+          <h2>事後アンケート管理</h2>
+          <div class="row-actions">
+            <button type="button" id="export-json" class="btn-secondary btn-sm">JSONでバックアップ</button>
+            <button type="button" id="export-csv" class="btn-secondary btn-sm">CSVでバックアップ</button>
+          </div>
+        </div>
+        <div id="survey-summary" class="survey-meta-grid"></div>
+        <div id="surveys" class="slot-groups"></div>
+      </section>
+    </div>
   </section>
 </main>
 </html>
