@@ -5,7 +5,9 @@
   "scripts": {
     "test": "vitest run",
     "dev": "vite",
-    "build": "vite build"
+    "build": "vite build",
+    "verify:prod": "node scripts/verify-prod-bundle.mjs",
+    "build:prod": "VITE_CONVEX_URL=https://resolute-wolf-425.convex.cloud vite build && npm run verify:prod"
   },
   "dependencies": {
     "@convex-dev/auth": "2.1.0",
