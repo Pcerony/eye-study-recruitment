@@ -315,3 +315,8 @@ textarea { resize: vertical; min-height: 3.5rem; }
   display: block;
   border-radius: 8px;
 }
+.sign-example-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
