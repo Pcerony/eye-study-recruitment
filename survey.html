@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ja">
+<script type="module" crossorigin src="/assets/survey-CD_dMNge.js"></script>
+<link rel="modulepreload" crossorigin href="/assets/style-BFjgb4c8.js">
+<link rel="modulepreload" crossorigin href="/assets/lang-D9klf81V.js">
+<link rel="stylesheet" crossorigin href="/assets/style-COJrS-Ue.css">
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>実験後アンケート</title>
+<main class="student-main">
+  <header class="student-header">
+    <a class="survey-back" id="back-link" href="/index.html" data-t="back"></a>
+    <select id="language" aria-label="Language">
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+      <option value="en">English</option>
+    </select>
+  </header>
+
+  <form id="survey-form" class="booking-card">
+    <h1 class="section-title" data-t="title"></h1>
+    <p class="notice" data-t="intro"></p>
+
+    <label>
+      <span data-t="pidLabel"></span>
+      <input id="participant-id" type="text" maxlength="64" data-placeholder="pidPlaceholder" required>
+    </label>
+
+    <section class="survey-section">
+      <h2 data-t="exampleTitle"></h2>
+      <div class="sign-examples">
+        <figure class="sign-example-card">
+          <figcaption class="sign-example-tag" data-t="exampleBaseline"></figcaption>
+          <div class="sign-example-stack">
+            <img src="/example-old-1.jpg" alt="Baseline sign example 1" loading="eager">
+            <img src="/example-old-2.jpg" alt="Baseline sign example 2" loading="eager">
+          </div>
+        </figure>
+        <figure class="sign-example-card is-new">
+          <figcaption class="sign-example-tag" data-t="exampleNew"></figcaption>
+          <div class="sign-example-stack">
+            <img src="/example-new-1.jpg" alt="New sign example 1" loading="eager">
+            <img src="/example-new-2.jpg" alt="New sign example 2" loading="eager">
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <section class="survey-section">
+      <h2 data-t="part1Title"></h2>
+      <div id="part1-questions"></div>
+    </section>
+
+    <section class="survey-section">
+      <h2 data-t="part2Title"></h2>
+      <div id="part2-questions"></div>
+    </section>
+
+    <section class="survey-section">
+      <h2 data-t="part3Title"></h2>
+      <label>
+        <span data-t="q11"></span>
+        <textarea id="q11-feedback" rows="3" maxlength="1000" data-placeholder="q11Placeholder"></textarea>
+      </label>
+    </section>
+
+    <button type="submit" id="survey-submit" data-t="submit"></button>
+    <p id="survey-status" role="status"></p>
+  </form>
+</main>
+</html>
