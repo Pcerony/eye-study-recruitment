@@ -1,13 +1,13 @@
 import { ConvexClient } from "convex/browser";
 import { anyApi } from "convex/server";
 import "./style.css";
+import { detectLang, saveLang } from "./lang.js";
 
 const $ = id => document.getElementById(id);
 const url = import.meta.env.VITE_CONVEX_URL;
 const client = url ? new ConvexClient(url) : null;
 
-const params = new URLSearchParams(location.search);
-let lang = ["ja", "zh", "en"].includes(params.get("lang")) ? params.get("lang") : "ja";
+let lang = detectLang();
 
 const i18n = {
   ja: {
@@ -231,6 +231,7 @@ function render() {
 
 $("language").addEventListener("change", e => {
   lang = e.target.value;
+  saveLang(lang);
   render();
 });
 

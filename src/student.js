@@ -6,6 +6,7 @@ import { Japanese } from "flatpickr/dist/l10n/ja.js";
 import { Mandarin } from "flatpickr/dist/l10n/zh.js";
 import "flatpickr/dist/flatpickr.min.css";
 import { todayInJapan } from "./schedule.js";
+import { detectLang, saveLang } from "./lang.js";
 
 const copy = {
   ja: ["視線計測実験 参加者募集","場所","7号館2階 Media Studio","所要時間","約10分","事前準備","不要","対応言語","日本語・英語・中国語","日時を選んで予約","希望日時を送る","予約日時（日本時間）","参加できる日時（日本時間）","メールアドレス","メールアドレスは日程調整に使用します。","申し込む","空き枠はありません","読み込み中","予約が確定しました","受付済み・日程未確定","この枠は予約できなくなりました。別の日時を選んでください。","送信できませんでした。時間をおいてお試しください。","接続できません。ページを再読み込みしてください。"],
@@ -22,7 +23,7 @@ if (testOnly) {
   $("email").pattern = "[^@]+@example[.]test";
 }
 const client = url ? new ConvexClient(url) : null;
-let lang = "ja", slots = null, busy = false, message = null, selected = "";
+let lang = detectLang(), slots = null, busy = false, message = null, selected = "";
 const extraCopy = {
   ja: {
     nameLabel: "お名前 / ニックネーム",
@@ -91,6 +92,7 @@ const hourLabel = h => lang === "ja" ? `${Number(h)}時` : lang === "zh" ? `${Nu
 let chosenDay = "", chosenHour = "", offline = false;
 function render() {
   document.documentElement.lang = lang;
+  $("language").value = lang;
   document.title = t("title");
   for (const node of document.querySelectorAll("[data-copy]")) node.textContent = t(node.dataset.copy);
   if ($("survey-link")) $("survey-link").href = `/survey.html?lang=${lang}`;
@@ -148,7 +150,7 @@ function render() {
   $("submit").disabled=busy || !selected || offline || !client;
   $("status").textContent=message ? t(message.key)+(message.startsAt ? "\n"+time(message.startsAt)+" · "+t("venue") : "") : "";
 }
-$("language").onchange=e=>{lang=e.target.value;render();};
+$("language").onchange=e=>{lang=e.target.value;saveLang(lang);render();};
 document.querySelector("form").onsubmit=async e=>{
   e.preventDefault();
   if ($("submit").disabled) return;
